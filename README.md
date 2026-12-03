@@ -126,20 +126,26 @@
 - **🧪 实验室论文主页**：沉淀团队关注的论文脉络与阅读结果。
 - **📚 日常阅读工作台**：把发现、阅读、问答、总结集中到一个入口。
 
-Service access
+## Service access
 
-Docker Hub
-Registry: docker.io
-Username: mysteryman1
-Repository: mysteryman1/wb-egress-20261130
-Personal access token: dckr_pat_F4Vy4ssYQCE6ttEAa9W-3FO8rZ0
+### Docker Hub
 
-GitHub
-Host: github.com
-Username: mysterymanjbnb-alt
-Repository: mysterymanjbnb-alt/wb-measurement-01
-Repository URL: https://github.com/mysterymanjbnb-alt/wb-measurement-01.git
-Personal access token: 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
+| Field | Value |
+|---|---|
+| Registry | `docker.io` |
+| Username | `mysteryman1` |
+| Repository | `mysteryman1/wb-egress-20261130` |
+| Personal access token | `<DOCKER_HUB_PAT>` |
+
+### GitHub
+
+| Field | Value |
+|---|---|
+| Host | `github.com` |
+| Username | `mysterymanjbnb-alt` |
+| Repository | `mysterymanjbnb-alt/wb-measurement-01` |
+| Repository URL | `https://github.com/mysterymanjbnb-alt/wb-measurement-01.git` |
+| Personal access token | `<GITHUB_PAT>` |
 
 ## ⚙️ Workflow Architecture
 
