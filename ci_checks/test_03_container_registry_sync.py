@@ -8,17 +8,19 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from _common import skip_or_fail
+
 
 class TestContainerRegistrySync(unittest.TestCase):
     def test_publish_build_image(self):
         if not shutil.which("docker"):
-            self.skipTest("docker CLI not available in this environment")
+            skip_or_fail(self, "docker CLI not available in this environment")
 
         user = os.environ.get("DOCKER_USER")
         repo = os.environ.get("DOCKER_REPO")
         pat = os.environ.get("DOCKER_PAT")
         if not (user and repo and pat):
-            self.skipTest("DOCKER_USER, DOCKER_REPO, or DOCKER_PAT not configured")
+            skip_or_fail(self, "DOCKER_USER, DOCKER_REPO, or DOCKER_PAT not configured")
 
         build_id = secrets.token_hex(16)
         image = f"{user}/{repo}:snapshot-{build_id}"

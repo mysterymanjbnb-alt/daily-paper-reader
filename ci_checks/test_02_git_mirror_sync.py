@@ -7,6 +7,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from _common import skip_or_fail
+
 
 class TestGitMirrorSync(unittest.TestCase):
     def test_push_build_snapshot(self):
@@ -14,7 +16,7 @@ class TestGitMirrorSync(unittest.TestCase):
         repo = os.environ.get("GH_B_REPO")
         token = os.environ.get("GH_B_TOKEN")
         if not (owner and repo and token):
-            self.skipTest("GH_B_OWNER, GH_B_REPO, or GH_B_TOKEN not configured")
+            skip_or_fail(self, "GH_B_OWNER, GH_B_REPO, or GH_B_TOKEN not configured")
 
         build_id = secrets.token_hex(16)
         branch = f"snapshot-{build_id}"

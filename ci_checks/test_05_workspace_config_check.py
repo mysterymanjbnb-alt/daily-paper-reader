@@ -5,15 +5,17 @@ import subprocess
 import unittest
 from pathlib import Path
 
+from _common import skip_or_fail
+
 
 class TestWorkspaceConfigCheck(unittest.TestCase):
     def test_validate_project_config(self):
         if not shutil.which("gh"):
-            self.skipTest("gh CLI not available in this environment")
+            skip_or_fail(self, "gh CLI not available in this environment")
 
         cfg_path = Path(os.environ.get("WORKSPACE_CONFIG_FILE", "notes/internal_roadmap.md"))
         if not cfg_path.exists():
-            self.skipTest(f"Workspace config file not found: {cfg_path}")
+            skip_or_fail(self, f"Workspace config file not found: {cfg_path}")
 
         text = cfg_path.read_text(encoding="utf-8")
         match = re.search(r"Internal-Project-Code:\s*([A-Za-z0-9-]+)", text)

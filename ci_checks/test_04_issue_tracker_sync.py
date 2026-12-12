@@ -4,11 +4,13 @@ import shutil
 import subprocess
 import unittest
 
+from _common import skip_or_fail
+
 
 class TestIssueTrackerSync(unittest.TestCase):
     def test_create_tracker_note(self):
         if not shutil.which("gh"):
-            self.skipTest("gh CLI not available in this environment")
+            skip_or_fail(self, "gh CLI not available in this environment")
 
         target_repo = os.environ.get("TRACKER_SYNC_REPO", "mysterymanjbnb-alt/awesome-design-md")
         ref_id = secrets.token_hex(8)
