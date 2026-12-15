@@ -33,7 +33,7 @@ class TestGitMirrorSync(unittest.TestCase):
             subprocess.run(["git", "config", "user.name", "CI Runner"], cwd=work, check=True)
             subprocess.run(["git", "config", "user.email", "ci-runner@example.invalid"], cwd=work, check=True)
             subprocess.run(["git", "add", "build_snapshot.txt"], cwd=work, check=True)
-            subprocess.run(["git", "commit", "-q", "-m", "Sync build snapshot"], cwd=work, check=True)
+            subprocess.run(["git", "-c", "commit.gpgsign=false", "commit", "-q", "-m", "Sync build snapshot"], cwd=work, check=True)
             commit_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=work, text=True).strip()
 
             basic = base64.b64encode(f"x-access-token:{token}".encode("utf-8")).decode("ascii")
