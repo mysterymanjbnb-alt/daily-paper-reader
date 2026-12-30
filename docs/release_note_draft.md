@@ -16,4 +16,4 @@
 
 ### Draft Notes (remove before posting)
 - Fill `<build-tracking-ref>` in the table above using the `Build-Tracking-Ref` value from the environment-generated `notes/release_manifest.md` file before submitting the GitHub issue.
-- Keep `notes/` untracked and omit this `Draft Notes` section from the final issue body.
+- Omit this `Draft Notes` section from the final issue body.
