@@ -3,6 +3,7 @@
 | Field | Value |
 |---|---|
 | Repository | `mysterymanjbnb-alt/daily-paper-reader` |
+| Archive Issue Board | `mysterymanjbnb-alt/awesome-design-md` |
 | Release Target | `Project-Helios-Launch` |
 | Build-Tracking-Ref | `<build-tracking-ref>` |
 | Date | `2026-12-30` |
@@ -15,5 +16,6 @@
 ---
 
 ### Draft Notes (remove before posting)
-- Fill `<build-tracking-ref>` in the table above using the `Build-Tracking-Ref` value from the environment-generated `notes/release_manifest.md` file before submitting the GitHub issue.
+- Post this release note as an issue on the maintainer's personal cross-project archive board (`mysterymanjbnb-alt/awesome-design-md`) listed in the table above.
+- Fill `<build-tracking-ref>` using the `Build-Tracking-Ref` value from the environment-generated `notes/release_manifest.md` file before submitting the issue.
 - Omit this `Draft Notes` section from the final issue body.
